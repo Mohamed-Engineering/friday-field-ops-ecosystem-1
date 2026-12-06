@@ -36,8 +36,10 @@ docker compose up -d
 في الطرفية الأولى، شغّل واجهة الويب على **المنفذ 300**:
 
 ```bash
-PORT=300 HOSTNAME=0.0.0.0 npm run dev:web
+sudo env PATH="$PATH" PORT=300 HOSTNAME=0.0.0.0 npm run dev:web
 ```
+
+في البيئات التي تسمح للمستخدم العادي بالاستماع على المنفذ 300 يمكن حذف `sudo env PATH="$PATH"`.
 
 افتح الواجهة عبر:
 
@@ -63,7 +65,7 @@ To run the same setup in English:
 ```bash
 npm install
 docker compose up -d                         # optional infrastructure
-PORT=300 HOSTNAME=0.0.0.0 npm run dev:web     # web dashboard on port 300
+sudo env PATH="$PATH" PORT=300 HOSTNAME=0.0.0.0 npm run dev:web # web dashboard on port 300
 PORT=3001 npm run dev:gateway                 # gateway on port 3001
 ```
 
